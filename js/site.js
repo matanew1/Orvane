@@ -1,4 +1,4 @@
-import { PIECES, HE, EN } from './data.js';
+import { PIECES, EN } from './data.js';
 import PREVIEW from './previews.js';
 
 const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
@@ -9,23 +9,16 @@ if (seenIntro || location.hash) document.documentElement.classList.add('quick');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const piece = id => PIECES.find(p => p.id === id);
 
-// ---- language ----------------------------------------------------------
+// ---- text --------------------------------------------------------------
 all('[data-t]').forEach(e => EN[e.dataset.t] ??= e.textContent);
-let lang = store.get('ring.lang', /^(he|iw)/i.test(navigator.language) ? 'he' : 'en');
-const t = k => (lang === 'he' ? HE : EN)[k] ?? EN[k];
-function setLang(l) {
-  lang = l; store.set('ring.lang', l);
-  const r = document.documentElement; r.lang = l; r.dir = l === 'he' ? 'rtl' : 'ltr'; document.title = t('title');
-  all('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  all('[data-l]').forEach(e => e.setAttribute('aria-label', t(e.dataset.l)));
+const t = k => EN[k];
+function start() {
   all('[data-a]').forEach(e => e.alt = t(e.dataset.a));
   all('[data-c]').forEach(e => e.setAttribute('aria-label', t(e.dataset.c)));
   all('[data-p]').forEach(e => e.placeholder = t(e.dataset.p));
-  $('lang').textContent = l === 'he' ? 'English' : 'עברית'; $('lang').lang = l === 'he' ? 'en' : 'he';
-  $('visitMsg').textContent = $('newsMsg').textContent = '';
-  grids(); drawBag(); tick(); bar(0); words(); setAbout(about); all('.err').forEach(e => e.textContent = '');
+  all('[data-l]').forEach(e => e.setAttribute('aria-label', t(e.dataset.l)));
+  grids(); drawBag(); tick(); bar(0); words();
 }
-$('lang').onclick = () => setLang(lang === 'he' ? 'en' : 'he');
 
 // ---- collection --------------------------------------------------------
 // A photo holds its place with a tiny blurred preview and a slow sweep of light, then fades in once decoded.
@@ -42,7 +35,7 @@ all('.ph[data-q]').forEach(e => e.style.setProperty('--pv', `url(${PREVIEW[e.dat
 all('.ph img').forEach(i => i.complete && i.naturalWidth && ready(i));
 const CARD = '(max-width:820px) 100vw, 34vw', LEAD = '96vw', SHEET = '(max-width:820px) 100vw, 560px';
 const media = (p, sizes = CARD, lazy = true) => photo(p.img, sizes, lazy) + (p.vid ? `<video muted loop playsinline preload="none" src="${p.vid}" aria-hidden="true"></video>` : '');
-const card = p => `<button class="card" data-open="${p.id}"><div class="pic">${media(p, p.id === 'arco' ? LEAD : CARD)}</div><strong><bdi>${p.name}</bdi></strong><span>${p[lang].line}</span><span><bdi>${euro(p.price)}</bdi></span></button>`;
+const card = p => `<button class="card" data-open="${p.id}"><div class="pic">${media(p, p.id === 'arco' ? LEAD : CARD)}</div><strong><bdi>${p.name}</bdi></strong><span>${p.en.line}</span><span><bdi>${euro(p.price)}</bdi></span></button>`;
 const watchVideos = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
   if (!on) return v.pause();
   v.playbackRate = v.closest(".pic") ? 1.3 : 1; v.play().then(() => v.classList.add('go')).catch(() => {});
@@ -66,7 +59,7 @@ function morph(from, show) {
 }
 const ring = p => p.en.opt[0] === 'Ring size';
 function openPiece(id) {
-  const p = current = piece(id), d = p[lang], n = 1 + p.more.length;
+  const p = current = piece(id), d = p.en, n = 1 + p.more.length;
   $('pPic').innerHTML = `<div class="gal" tabindex="0"><div class="shot">${media(p, SHEET, false)}</div>${p.more.map(m => `<div class="shot">${photo(m, SHEET, false)}</div>`).join('')}</div>
     <button class="step pv" data-g="-1" aria-label="${t('prevP')}">‹</button><button class="step nx" data-g="1" aria-label="${t('nextP')}">›</button><p class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</p>`;
   live($('pPic')); const g = $('pPic').firstElementChild, dots = [...$('pPic').querySelectorAll('.dots i')];
@@ -83,7 +76,7 @@ function openPiece(id) {
 }
 const chosen = () => $('pOpt').querySelector(':checked');
 function buyLabel() { $('pAdd').innerHTML = chosen() ? `<span>${t('add')}</span><span>${euro(current.price)}</span>` : `<span>${t('pick')}</span>`; $('pAdd').classList.toggle('wait', !chosen()) }
-const slide = i => { const g = $('pPic').firstElementChild, e = g.children[i]; e && g.scrollTo({ left: (document.dir === 'rtl' ? -1 : 1) * i * g.clientWidth, behavior: calm ? 'auto' : 'smooth' }) };
+const slide = i => { const g = $('pPic').firstElementChild, e = g.children[i]; e && g.scrollTo({ left: i * g.clientWidth, behavior: calm ? 'auto' : 'smooth' }) };
 $('pOpt').onchange = e => { buyLabel(); if (current.id === 'aperta') slide(e.target.value === '1' ? 1 : 0) };
 $('pPic').onclick = e => {
   const b = e.target.closest('[data-g]'), g = $('pPic').firstElementChild;
@@ -92,7 +85,7 @@ $('pPic').onclick = e => {
   const r = s.getBoundingClientRect(); s.style.setProperty('--x', (e.clientX - r.left) / r.width * 100 + '%'); s.style.setProperty('--y', (e.clientY - r.top) / r.height * 100 + '%'); s.classList.toggle('zoom');
 };
 $('pPic').onpointermove = e => { const s = e.pointerType === 'mouse' && e.target.closest('.zoom'); if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--x', (e.clientX - r.left) / r.width * 100 + '%'); s.style.setProperty('--y', (e.clientY - r.top) / r.height * 100 + '%') } };
-$('pPic').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); slide(+$('pPic').firstElementChild.dataset.at + d * (document.dir === 'rtl' ? -1 : 1)) } };
+$('pPic').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); slide(+$('pPic').firstElementChild.dataset.at + d) } };
 
 // Each piece has its own address, so it can be shared and Back closes it.
 let from = null, pushed = false;
@@ -109,7 +102,7 @@ let bag = store.get('ring.bag', []).filter(b => piece(b.id));
 function drawBag(note = '') {
   store.set('ring.bag', bag);
   const n = bag.reduce((s, b) => s + b.n, 0); $('count').textContent = n; $('count').hidden = !n;
-  $('items').innerHTML = bag.length ? bag.map((b, i) => { const p = piece(b.id), [k, os] = p[lang].opt;
+  $('items').innerHTML = bag.length ? bag.map((b, i) => { const p = piece(b.id), [k, os] = p.en.opt;
     return `<li><div class="th">${thumb(b.id === 'aperta' && b.o === 1 ? 'stone' : p.img)}</div><div><strong>${p.name}</strong><small>${k}: ${os[b.o]}</small><small>${euro(p.price)}</small><div class="qty"><button data-q="${i},-1" aria-label="${t('less')}">−</button><b>${b.n}</b><button data-q="${i},1" aria-label="${t('more')}">+</button><button class="rm" data-q="${i},0">${t('remove')}</button></div></div></li>` }).join('') : `<li style="display:block">${t('empty')}</li>`;
   $('sum').innerHTML = bag.length ? `<div><span>${t('total')}</span><span>${euro(bag.reduce((s, b) => s + b.n * piece(b.id).price, 0))}</span></div><button class="btn" id="pay">${t('pay')}</button><p class="msg" role="status">${note}</p>` : '';
 }
@@ -156,7 +149,7 @@ new IntersectionObserver(([x]) => head.classList.toggle('on', !x.isIntersecting)
 function tick() {
   const d = new Date(), s = d.getHours() % 12 * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000;
   all('.hand').forEach(h => h.style.setProperty('--w', -s + 's'));
-  $('clock').textContent = d.toLocaleTimeString(lang === 'he' ? 'he-IL' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+  $('clock').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   clearTimeout(tick.t); tick.t = setTimeout(tick, 60000 - d.getSeconds() * 1000 - d.getMilliseconds() + 20);
 }
 document.addEventListener('visibilitychange', () => document.hidden || tick());
@@ -237,7 +230,7 @@ film.addEventListener('timeupdate', () => { const id = CUTS.findLast(c => film.c
 $('seen').onclick = () => visit(onScreen, null);
 addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint);
 
-setLang(lang); paint(); if (here()) route();
+start(); paint(); if (here()) route();
 if (!calm) {
   all('[data-v]').forEach(v => watchVideos.observe(v));
   const v = $('heroVid'); setTimeout(() => v.play().catch(() => addEventListener('pointerdown', () => v.play(), { once: true })), seenIntro ? 0 : 1000);   // the film starts as the iris opens
