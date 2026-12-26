@@ -1,1 +1,1 @@
-{ "name": "orvane", "private": true, "version": "0.1.0", "scripts": { "dev": "npx serve ." } }
+{ "name": "orlavanti", "private": true, "version": "0.1.0", "scripts": { "dev": "npx serve ." } }

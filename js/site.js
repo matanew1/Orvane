@@ -4,7 +4,7 @@ import PREVIEW from './previews.js';
 const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 const euro = n => '€' + n.toLocaleString('en-US');
-let seenIntro = false; try { seenIntro = !!sessionStorage.getItem('orvane.intro'); sessionStorage.setItem('orvane.intro', 1) } catch {}
+let seenIntro = false; try { seenIntro = !!sessionStorage.getItem('orlavanti.intro'); sessionStorage.setItem('orlavanti.intro', 1) } catch {}
 if (seenIntro || location.hash) document.documentElement.classList.add('quick');   // the opening plays once a visit
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const piece = id => PIECES.find(p => p.id === id);

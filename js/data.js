@@ -24,7 +24,7 @@ export const PIECES = [
 ];
 
 export const HE = {
-  title: 'Orvane | אורוואן', skip: 'דילוג לקולקציה', menu: 'תפריט', home: 'Orvane, לדף הבית', close: 'סגירה', watches: 'שעונים', jewellery: 'תכשיטים', appts: 'פגישות', bag: 'סל',
+  title: 'Orlavanti | אורלוואנטי', skip: 'דילוג לקולקציה', menu: 'תפריט', home: 'Orlavanti, לדף הבית', close: 'סגירה', watches: 'שעונים', jewellery: 'תכשיטים', appts: 'פגישות', bag: 'סל',
   h1: 'המעגל שנשאר פתוח', prev: 'הקודם', next: 'הבא', bar: ['פגישה אישית, פנים אל פנים או בווידאו', 'קולקציית קונספט, המחירים לדוגמה', 'מתנות עד ‎€3,000'],
   sunP: 'כל פריט מתחיל באותה טבעת. את השאר עושה האור.', g1: 'טבעת שעוצרת רגע לפני שהיא נסגרת.', g2h: 'מלא, ואז דק', g2: 'הזהב מתעבה בצד אחד ונעשה דק בצד השני, ולכן האור נתפס בו מכל כיוון.', g3h: 'טיפה ירוקה אחת', g3: 'חרוז אוונטורין יושב בדיוק במקום שבו הקצוות היו נפגשים.', discG: 'להכיר את Goccia',
   gifts: 'מתנות', gS: 'עד ‎€3,000', gB: 'מעל ‎€3,000', aOrbit: 'Goccia, טבעת זהב פתוחה עם אבן ירוקה, מסתובבת', aRoom: 'חדר ירוק זית עם קולר זהב על עמוד ומתנות עטופות בבורדו ושמנת',
@@ -36,5 +36,5 @@ export const HE = {
   need: 'צריך למלא תאריך, שם ואימייל תקין.', needMail: 'צריך כתובת אימייל תקינה.', demo: 'זו גרסת תצוגה, אז שום דבר לא נשלח. הטופס מוכן לחיבור.', demoPay: 'זו גרסת תצוגה, אז אין עדיין תשלום.', open: 'פתיחת',
 };
 export const EN = { prev: 'Previous', next: 'Next', bar: ['Appointments in person or by video', 'Concept collection, prices are samples', 'Gifts under €3,000'], aOrbit: 'Goccia, a gold open ring with a green stone, turning', aRoom: 'Olive panelled room with a gold collar on a column and gifts wrapped in bordeaux and cream',
-  title: 'Orvane', menu: 'Menu', home: 'Orvane, home', close: 'Close', mailP: 'Email address', aStone: 'Gold watch with a green stone dial and bordeaux strap leaning on pale stone', aTorque: 'Open gold collar leaning on bordeaux stone',
+  title: 'Orlavanti', menu: 'Menu', home: 'Orlavanti, home', close: 'Close', mailP: 'Email address', aStone: 'Gold watch with a green stone dial and bordeaux strap leaning on pale stone', aTorque: 'Open gold collar leaning on bordeaux stone',
   empty: 'Nothing here yet.', total: 'Total', pay: 'Check out', remove: 'Remove', add: 'Add to bag', pick: 'Choose a size', about: 'Appointment about', prevP: 'Previous photo', nextP: 'Next photo', eDate: 'Pick a date from tomorrow on.', eName: 'Add your name.', eMail: 'This email address looks incomplete.', mm: 'mm', more: 'One more', less: 'One less', need: 'Please add a date, your name and a valid email.', needMail: 'Please enter a valid email.', demo: 'This is a preview, so nothing was sent. The form is ready to connect.', demoPay: 'This is a preview, so there is no payment yet.', open: 'Open' };
